@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INGU — Galletería Integral Artesanal | Cajas Mayoreo y Surtido</title>
+    <link rel="icon" type="image/png" href="img/logo-ingu.png">
+    <meta name="description" content="Galletas integrales artesanales INGU de 9 cereales y semillas. Cajas a granel, embolsadas y en tubos con pedido directo por WhatsApp.">
+
+    <!-- Google Fonts: Fraunces + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        ingu: {
+                            green: '#2D5A27',
+                            greenDark: '#1E3F1A',
+                            cream: '#FAF8F5',
+                            sand: '#F2EDE4',
+                            text: '#2C221E',
+                            accent: '#D96B27',
+                            accentHover: '#BF5819'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animaciones suaves de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cortina de transición con galleta girando entre secciones */
+        #cookie-transition-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(30, 63, 26, 0.94);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #cookie-transition-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #cookie-transition-disc {
+            width: 150px;
+            height: 150px;
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 5px solid #FAF8F5;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+            transform: scale(0.55) rotate(-140deg);
+            transition: transform 0.58s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: #fff;
+        }
+        #cookie-transition-overlay.active #cookie-transition-disc {
+            transform: scale(1) rotate(0deg);
+        }
+        @keyframes spinCookieSlow {
+            from { transform: scale(1) rotate(0deg); }
+            to { transform: scale(1.06) rotate(360deg); }
+        }
+        #cookie-transition-overlay.active #cookie-transition-disc.spinning {
+            animation: spinCookieSlow 0.85s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body id="inicio" class="bg-ingu-cream text-ingu-text antialiased selection:bg-ingu-green selection:text-white">
+
+    <!-- CORTINA DE TRANSICIÓN CON GALLETA INGU -->
+    <div id="cookie-transition-overlay" aria-hidden="true">
+        <div id="cookie-transition-disc">
+            <img src="img/multigrano.jpg" alt="Galleta INGU" class="w-full h-full object-cover scale-110">
+        </div>
+        <p id="cookie-transition-label" class="mt-5 font-serif text-xl sm:text-2xl font-bold text-ingu-cream tracking-wide">
+            INGU Artesanal
+        </p>
+    </div>
+
+    <!-- 1. BARRA SUPERIOR DE COBERTURA Y ENVÍOS -->
+    <div class="bg-ingu-greenDark text-ingu-cream text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        🚚 Envíos a Ciudad de México (ciertas zonas de CDMX) y Zona Oriente • Cotización de envío y pedidos directos por WhatsApp
+    </div>
+
+    <!-- 2. NAVBAR STICKY MINIMALISTA (CON TRANSICIÓN DE GALLETA AL NAVEGAR) -->
+    <header class="sticky top-0 z-40 bg-ingu-cream/90 backdrop-blur-md border-b border-ingu-green/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Oficial INGU -->
+                <a href="#inicio" data-transition-title="Inicio" class="cookie-nav-link flex items-center gap-3 group">
+                    <img src="img/logo-ingu.png" alt="Logo Oficial INGU" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="flex flex-col border-l border-ingu-green/20 pl-3">
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ingu-greenDark font-extrabold leading-tight">Galletería</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-stone-500 font-bold leading-tight">Integral Artesanal</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces con transición animada de galleta -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-ingu-text/85">
+                    <a href="#cajas-surtidas" data-transition-title="Cajas Surtidas" class="cookie-nav-link hover:text-ingu-green transition-colors">Cajas Surtidas</a>
+                    <a href="#galletas-individuales" data-transition-title="Galletas por Semilla" class="cookie-nav-link hover:text-ingu-green transition-colors">Galletas por Semilla</a>
+                    <a href="#envios-cobertura" data-transition-title="Envíos CDMX" class="cookie-nav-link hover:text-ingu-green transition-colors">Envíos CDMX</a>
+                    <a href="#contacto" data-transition-title="Contacto y Cotizaciones" class="cookie-nav-link hover:text-ingu-green transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón directo a WhatsApp -->
+                <div class="flex items-center gap-2.5">
+                    <a href="https://wa.me/525610314461?text=Hola%20INGU,%20quiero%20hacer%20un%20pedido%20o%20cotizar%20una%20caja%20de%20galletas%20integrales."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md shadow-ingu-accent/20 transition-all transform hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Pedir por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. HERO SECTION (PRIMERA PANTALLA) -->
+        <section class="relative pt-10 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-7 text-center lg:text-left reveal">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ingu-green/10 text-ingu-greenDark text-xs font-extrabold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-ingu-green"></span>
+                            0 Sellos • Sin Conservadores • 9 Cereales y Semillas
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-ingu-greenDark leading-[1.06] tracking-tight">
+                            El antojo crujiente que tu cuerpo sí agradece.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-ingu-text/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            Galletas integrales artesanales elaboradas con <strong>9 cereales y semillas reales</strong>. Disponibles en cajas a granel, embolsadas en paquetes de 3 piezas o en tubos, con surtido completo o por semilla individual.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start pt-1">
+                            <a href="#cajas-surtidas" data-transition-title="Cajas Surtidas"
+                               class="cookie-nav-link inline-flex items-center justify-center gap-2 bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-ingu-accent/25 transition-all transform hover:-translate-y-0.5">
+                                <span>Ver precios de cajas</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#galletas-individuales" data-transition-title="Galletas por Semilla"
+                               class="cookie-nav-link inline-flex items-center justify-center gap-2 bg-white hover:bg-ingu-sand text-ingu-greenDark border border-ingu-green/20 font-bold text-base px-7 py-4 rounded-2xl transition-colors">
+                                Explorar sabores
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 reveal">
+                        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white bg-white aspect-square max-w-lg mx-auto">
+                            <img src="img/multigrano.jpg"
+                                 alt="Galleta Integral Multigrano INGU"
+                                 class="w-full h-full object-contain p-4 hover:scale-105 transition-transform duration-700">
+                            <div class="absolute bottom-4 left-4 right-4 bg-ingu-cream/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-ingu-green/15 shadow-sm">
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-ingu-green">Receta Estrella de 9 Cereales</p>
+                                <p class="font-serif font-bold text-sm text-ingu-text">Galleta Integral Multigrano INGU</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PRESENTACIONES DE CAJAS SURTIDAS (9 CEREALES) -->
+        <section id="cajas-surtidas" class="py-16 lg:py-24 bg-ingu-sand/75 border-y border-ingu-green/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12 reveal">
+                    <span class="text-ingu-accent font-extrabold text-xs uppercase tracking-[0.2em]">Mayoreo y Negocio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ingu-greenDark mt-2">
+                        Cajas Surtidas de 9 Cereales
+                    </h2>
+                    <p class="text-sm sm:text-base text-ingu-text/80 mt-2 leading-relaxed">
+                        Contienen el surtido de nuestros 9 cereales y semillas (multigrano, girasol, avena, ajonjolí, linaza, amaranto, salvado de trigo, cacahuate y chocolate). Elige la presentación ideal para tu tienda, cafetería o consumo:
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-7">
+                    <!-- Opción 1: Caja a granel -->
+                    <article class="bg-white rounded-[2rem] p-8 border border-ingu-green/15 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between reveal">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3.5 py-1 rounded-full bg-ingu-green/10 text-ingu-greenDark text-xs font-extrabold uppercase">A Granel</span>
+                                <span class="font-serif text-3xl font-bold text-ingu-greenDark">$690 <span class="text-xs font-sans font-bold text-stone-500">MXN</span></span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-ingu-text">Caja a Granel Surtida</h3>
+                            <p class="text-sm font-bold text-ingu-accent">250 galletas surtidas (9 cereales)</p>
+                            <p class="text-sm text-ingu-text/75 leading-relaxed">
+                                Ideal para cafeterías, barras de café, venta por pieza en mostrador o eventos. Incluye el surtido completo de nuestras galletas integrales artesanales.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-stone-100">
+                            <a href="https://wa.me/525610314461?text=Hola%20INGU,%20quiero%20agendar%20un%20pedido%20de%20Caja%20a%20Granel%20Surtida%20(250%20galletas%20de%209%20cereales)%20de%20$690%20MXN."
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3.5 px-5 rounded-2xl bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Pedir por WhatsApp</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Opción 2: Caja embolsada -->
+                    <article class="bg-ingu-greenDark text-ingu-cream rounded-[2rem] p-8 border-2 border-ingu-green shadow-xl flex flex-col justify-between reveal">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3.5 py-1 rounded-full bg-amber-300/20 text-amber-300 text-xs font-extrabold uppercase">Más Vendida</span>
+                                <span class="font-serif text-3xl font-bold text-white">$790 <span class="text-xs font-sans font-bold text-emerald-200">MXN</span></span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white">Caja Embolsada (Paquetes de 3)</h3>
+                            <p class="text-sm font-bold text-amber-300">83 paquetes de 3 galletas surtidas</p>
+                            <p class="text-sm text-emerald-100/85 leading-relaxed">
+                                Listas para exhibición y venta individual en tiendas de abarrotes, tienditas escolares, gimnasios y oficinas. Cada bolsita protege frescura y crujido.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/15">
+                            <a href="https://wa.me/525610314461?text=Hola%20INGU,%20quiero%20agendar%20un%20pedido%20de%20Caja%20Embolsada%20Surtida%20(83%20paquetes%20de%203%20galletas)%20de%20$790%20MXN."
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3.5 px-5 rounded-2xl bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Pedir por WhatsApp</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Opción 3: Caja en tubos -->
+                    <article class="bg-white rounded-[2rem] p-8 border border-ingu-green/15 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between reveal">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3.5 py-1 rounded-full bg-ingu-green/10 text-ingu-greenDark text-xs font-extrabold uppercase">En Tubos</span>
+                                <span class="font-serif text-3xl font-bold text-ingu-greenDark">$790 <span class="text-xs font-sans font-bold text-stone-500">MXN</span></span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-ingu-text">Caja en Tubos Surtida</h3>
+                            <p class="text-sm font-bold text-ingu-accent">10 tubos con 25 galletas cada uno</p>
+                            <p class="text-sm text-ingu-text/75 leading-relaxed">
+                                Presentación práctica en tubo protector con 250 galletas en total. Excelente opción para anaquel, despensa familiar o distribución directa.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-stone-100">
+                            <a href="https://wa.me/525610314461?text=Hola%20INGU,%20quiero%20agendar%20un%20pedido%20de%20Caja%20en%20Tubos%20Surtida%20(10%20tubos%20de%2025%20galletas)%20de%20$790%20MXN."
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3.5 px-5 rounded-2xl bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Pedir por WhatsApp</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Banner de Cajas Especiales / Combinadas -->
+                <div class="mt-10 bg-white rounded-[2rem] p-7 sm:p-8 border border-ingu-accent/30 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6 reveal">
+                    <div class="space-y-1.5 text-center lg:text-left">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-ingu-accent text-xs font-extrabold uppercase tracking-wider">
+                            Pedidos Personalizados
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-ingu-greenDark">
+                            ¿Buscas cajas especiales combinadas de pocos cereales?
+                        </h3>
+                        <p class="text-sm text-ingu-text/80 max-w-2xl">
+                            Si deseas armar una caja combinando únicamente 2 o 3 sabores específicos a tu gusto, contáctanos directo por WhatsApp para cotizar tu combinación y el envío.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/525610314461?text=Hola%20INGU,%20me%20interesa%20cotizar%20una%20caja%20especial%20combinada%20de%20ciertos%20cereales%20y%20el%20env%C3%ADo."
+                       target="_blank" rel="noopener noreferrer"
+                       class="shrink-0 inline-flex items-center gap-2 bg-ingu-green hover:bg-ingu-greenDark text-white font-bold text-sm px-6 py-4 rounded-2xl shadow transition-colors">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Cotizar Caja Especial en WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CATÁLOGO DE GALLETAS POR SEMILLA / CEREAL INDIVIDUAL (CON TUS FOTOS REALES) -->
+        <section id="galletas-individuales" class="py-16 lg:py-24 bg-white border-b border-ingu-green/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                    <div>
+                        <span class="text-ingu-accent font-extrabold text-xs uppercase tracking-[0.2em]">Catálogo con Fotos Reales</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ingu-greenDark mt-1">
+                            Cajas Individuales por Cereal o Semilla
+                        </h2>
+                        <p class="text-sm text-ingu-text/75 mt-2 max-w-2xl">
+                            Pide tu caja de un solo sabor favorito: todas las variedades individuales están en <strong>$690 MXN a granel</strong> (y $790 MXN embolsada), excepto <strong>Cacahuate, Semilla de Girasol y Ajonjolí</strong> que tienen precio de <strong>$790 MXN a granel</strong> y <strong>$890 MXN embolsadas</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Filtro rápido -->
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-filter="todos" class="cookie-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-ingu-green text-white shadow-xs transition-colors">
+                            Todas (9)
+                        </button>
+                        <button type="button" data-filter="clasicas" class="cookie-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-ingu-cream text-ingu-text border border-stone-200 hover:bg-ingu-sand transition-colors">
+                            Granel $690 (6)
+                        </button>
+                        <button type="button" data-filter="premium" class="cookie-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-ingu-cream text-ingu-text border border-stone-200 hover:bg-ingu-sand transition-colors">
+                            Semilla Seleccionada $790 / $890 (3)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid de 9 galletas reales -->
+                <div id="cookies-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- 6. COBERTURA DE ENVÍOS EN CDMX Y ZONA ORIENTE -->
+        <section id="envios-cobertura" class="py-16 lg:py-20 bg-ingu-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-[2rem] p-8 sm:p-10 border border-ingu-green/15 shadow-sm grid lg:grid-cols-12 gap-8 items-center reveal">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-ingu-green/10 text-ingu-greenDark text-xs font-extrabold uppercase tracking-wider">
+                            <i data-lucide="truck" class="w-3.5 h-3.5 text-ingu-accent"></i> Logística y Entregas
+                        </span>
+                        <h2 class="font-serif text-3xl font-bold text-ingu-greenDark">
+                            Envíos a Ciudad de México (ciertas zonas) y Zona Oriente
+                        </h2>
+                        <p class="text-sm sm:text-base text-ingu-text/80 leading-relaxed">
+                            Realizamos entregas programadas dentro de <strong>Ciudad de México (en ciertas zonas de cobertura)</strong> y en <strong>Chalco / Zona Oriente</strong>. Al enviarnos tu pedido por WhatsApp, confirmamos tu colonia o punto de entrega, cotizamos el costo de envío exacto y agendamos el día y horario de recepción.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-ingu-sand/80 rounded-3xl p-6 space-y-4 border border-ingu-green/10">
+                        <h3 class="font-serif text-lg font-bold text-ingu-greenDark">¿Cómo agendar tu pedido?</h3>
+                        <ol class="text-xs sm:text-sm text-ingu-text/85 space-y-2.5">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-ingu-green text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Elige tu caja surtida, individual por semilla o caja especial combinada.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-ingu-green text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Pulsa el botón <strong>Pedir por WhatsApp</strong> en el producto que deseas.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-ingu-accent text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Te respondemos por WhatsApp para cotizar tu envío en CDMX/EdoMéx y agendar tu entrega.</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACTO DIRECTO -->
+        <section id="contacto" class="py-16 bg-ingu-sand/70 border-t border-ingu-green/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-ingu-greenDark text-ingu-cream rounded-[2rem] p-8 sm:p-12 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8 reveal">
+                    <div class="space-y-3 text-center lg:text-left">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                            Atención y Pedidos Directos
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+                            Agenda tu pedido de galletas INGU por WhatsApp
+                        </h2>
+                        <p class="text-sm sm:text-base text-emerald-100/85 max-w-xl">
+                            Escríbenos directamente para confirmar disponibilidad, solicitar cajas combinadas de pocos cereales y cotizar tu envío en Ciudad de México o Zona Oriente.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full sm:w-auto">
+                        <a href="https://wa.me/525610314461?text=Hola%20INGU,%20quiero%20agendar%20un%20pedido%20de%20galletas%20integrales%20y%20cotizar%20el%20env%C3%ADo."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-sm px-7 py-4 rounded-2xl shadow-lg transition-colors">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Enviar WhatsApp (56 1031 4461)</span>
+                        </a>
+                        <a href="https://www.facebook.com/share/1D4RcsN8KP/?mibextid=wwXIfr"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-6 py-3 rounded-xl transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                            <span>Visitar Fan Page Oficial</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. FOOTER PROFESIONAL -->
+    <footer class="bg-ingu-text text-stone-300 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-stone-800">
+                <div class="space-y-3">
+                    <img src="img/logo-ingu-blanco.png" alt="Logo Oficial INGU" class="h-12 w-auto object-contain">
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Galletería integral artesanal elaborada con 9 cereales y semillas naturales. Venta por caja a granel, embolsada y en tubos.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-white font-bold text-xs uppercase tracking-widest">Navegación</h4>
+                    <ul class="space-y-1.5 text-sm">
+                        <li><a href="#inicio" data-transition-title="Inicio" class="cookie-nav-link hover:text-amber-300 transition-colors">Inicio</a></li>
+                        <li><a href="#cajas-surtidas" data-transition-title="Cajas Surtidas" class="cookie-nav-link hover:text-amber-300 transition-colors">Cajas Surtidas ($690 / $790)</a></li>
+                        <li><a href="#galletas-individuales" data-transition-title="Galletas por Semilla" class="cookie-nav-link hover:text-amber-300 transition-colors">Cajas Individuales por Semilla</a></li>
+                        <li><a href="#envios-cobertura" data-transition-title="Envíos CDMX" class="cookie-nav-link hover:text-amber-300 transition-colors">Envíos en CDMX y Zona Oriente</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2.5 md:text-right">
+                    <h4 class="text-white font-bold text-xs uppercase tracking-widest">Pedidos y Redes</h4>
+                    <p class="text-sm text-stone-300">WhatsApp: <a href="https://wa.me/525610314461" target="_blank" rel="noopener noreferrer" class="text-amber-300 font-bold hover:underline">56 1031 4461</a></p>
+                    <div>
+                        <a href="https://www.facebook.com/share/1D4RcsN8KP/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ingu-green hover:bg-ingu-greenDark text-white font-bold text-xs transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                            <span>Fan Page Oficial INGU</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-400 gap-3">
+                <p>&copy; <span id="current-year"></span> INGU — Galletería Integral Artesanal. Todos los derechos reservados.</p>
+                <p>Envíos sujetos a cobertura en Ciudad de México y Zona Oriente.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/525610314461?text=Hola%20INGU,%20vengo%20de%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20un%20pedido."
+       target="_blank" rel="noopener noreferrer" aria-label="Pedir por WhatsApp"
+       class="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 group">
+        <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 font-bold text-sm">
+            Pedir por WhatsApp
+        </span>
+    </a>
+
+    <!-- MODAL DE VISTA DETALLADA DE CADA GALLETA -->
+    <div id="cookie-detail-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl relative my-8">
+            <button id="close-detail-btn" type="button" aria-label="Cerrar detalle"
+                    class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-ingu-sand text-ingu-text flex items-center justify-center shadow">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="cookie-detail-body" class="grid md:grid-cols-2"></div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_PHONE = "525610314461";
+
+        // Catálogo con tus 9 imágenes reales subidas y reglas exactas de precios por semilla
+        const COOKIES = [
+            {
+                id: 1,
+                name: "Galleta Integral Multigrano",
+                tier: "clasicas",
+                image: "img/multigrano.jpg",
+                granelPrice: 690,
+                embolsadaPrice: 790,
+                badge: "9 Cereales y Semillas",
+                description: "Nuestra receta insignia que integra los 9 cereales y semillas en cada pieza crujiente.",
+                specs: "Caja a granel (250 pzas): $690 MXN • Caja embolsada (83 paq. c/3): $790 MXN • Caja en tubos (10 tubos c/25): $790 MXN."
+            },
+            {
+                id: 2,
+                name: "Galleta Integral de Cacahuate",
+                tier: "premium",
+                image: "img/cacahuate.jpg",
+                granelPrice: 790,
+                embolsadaPrice: 890,
+                badge: "Semilla Seleccionada",
+                description: "Cubierta abundante de trozos de cacahuate natural tostado con alto aporte de proteína vegetal y grasas saludables.",
+                specs: "Caja individual a granel (250 pzas): $790 MXN • Caja individual embolsada (83 paq. c/3): $890 MXN."
+            },
+            {
+                id: 3,
+                name: "Galleta Integral de Semilla de Girasol",
+                tier: "premium",
+                image: "img/girasol.jpg",
+                granelPrice: 790,
+                embolsadaPrice: 890,
+                badge: "Semilla Seleccionada",
+                description: "Generosa cobertura de semilla de girasol entera rica en vitamina E antioxidante y textura crocante.",
+                specs: "Caja individual a granel (250 pzas): $790 MXN • Caja individual embolsada (83 paq. c/3): $890 MXN."
+            },
+            {
+                id: 4,
+                name: "Galleta Integral de Ajonjolí",
+                tier: "premium",
+                image: "img/ajonjoli.jpg",
+                granelPrice: 790,
+                embolsadaPrice: 890,
+                badge: "Semilla Seleccionada",
+                description: "Ajonjolí dorado al horno sobre base integral, fuente natural de calcio, hierro y antioxidantes.",
+                specs: "Caja individual a granel (250 pzas): $790 MXN • Caja individual embolsada (83 paq. c/3): $890 MXN."
+            },
+            {
+                id: 5,
+                name: "Galleta Integral de Avena",
+                tier: "clasicas",
+                image: "img/avena.jpg",
+                granelPrice: 690,
+                embolsadaPrice: 790,
+                badge: "Grano Entero",
+                description: "Hojuelas de avena entera horneadas para energía sostenida y digestión ligera durante todo el día.",
+                specs: "Caja individual a granel (250 pzas): $690 MXN • Caja individual embolsada (83 paq. c/3): $790 MXN."
+            },
+            {
+                id: 6,
+                name: "Galleta Integral de Linaza",
+                tier: "clasicas",
+                image: "img/linaza.jpg",
+                granelPrice: 690,
+                embolsadaPrice: 790,
+                badge: "Alta en Omega-3",
+                description: "Semilla de linaza entera tostada, rica en ácidos grasos Omega-3 y fibra soluble natural.",
+                specs: "Caja individual a granel (250 pzas): $690 MXN • Caja individual embolsada (83 paq. c/3): $790 MXN."
+            },
+            {
+                id: 7,
+                name: "Galleta Integral de Amaranto",
+                tier: "clasicas",
+                image: "img/amaranto.jpg",
+                granelPrice: 690,
+                embolsadaPrice: 790,
+                badge: "Proteína Vegetal",
+                description: "Amaranto natural reventado sobre base de grano entero; ligera, crujiente y nutritiva.",
+                specs: "Caja individual a granel (250 pzas): $690 MXN • Caja individual embolsada (83 paq. c/3): $790 MXN."
+            },
+            {
+                id: 8,
+                name: "Galleta Integral de Salvado de Trigo",
+                tier: "clasicas",
+                image: "img/salvado.jpg",
+                granelPrice: 690,
+                embolsadaPrice: 790,
+                badge: "Rica en Fibra",
+                description: "Formulada con salvado de trigo natural para maximizar el aporte diario de fibra dietética.",
+                specs: "Caja individual a granel (250 pzas): $690 MXN • Caja individual embolsada (83 paq. c/3): $790 MXN."
+            },
+            {
+                id: 9,
+                name: "Galleta Integral de Chocolate",
+                tier: "clasicas",
+                image: "img/chocolate.jpg",
+                granelPrice: 690,
+                embolsadaPrice: 790,
+                badge: "Toque Cacao",
+                description: "Base integral artesanal con cobertura de granillo de chocolate para un antojo equilibrado.",
+                specs: "Caja individual a granel (250 pzas): $690 MXN • Caja individual embolsada (83 paq. c/3): $790 MXN."
+            }
+        ];
+
+        function buildWhatsAppUrl(message) {
+            return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+        }
+
+        let currentFilter = "todos";
+
+        function renderCookies() {
+            const grid = document.getElementById("cookies-grid");
+            const filtered = COOKIES.filter(c => currentFilter === "todos" || c.tier === currentFilter);
+
+            grid.innerHTML = filtered.map(cookie => {
+                const msgGranel = `Hola INGU, quiero agendar un pedido de ${cookie.name} en presentación Caja a Granel (250 galletas) de $${cookie.granelPrice} MXN y cotizar el envío.`;
+                const msgEmbolsada = `Hola INGU, quiero agendar un pedido de ${cookie.name} en presentación Caja Embolsada (83 paquetes de 3 galletas) de $${cookie.embolsadaPrice} MXN y cotizar el envío.`;
+
+                return `
+                <article class="bg-ingu-cream rounded-[2rem] border border-ingu-green/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div onclick="openDetailModal(${cookie.id})" role="button" tabindex="0"
+                             class="relative aspect-square bg-white p-5 overflow-hidden cursor-pointer border-b border-stone-100 flex items-center justify-center">
+                            <img src="${cookie.image}"
+                                 alt="${cookie.name}"
+                                 loading="lazy"
+                                 class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-ingu-green/10 text-ingu-greenDark text-[11px] font-extrabold">
+                                ${cookie.badge}
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <h3 onclick="openDetailModal(${cookie.id})"
+                                class="font-serif text-xl font-bold text-ingu-greenDark leading-snug cursor-pointer hover:text-ingu-accent transition-colors">
+                                ${cookie.name}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-ingu-text/75 mt-2 leading-relaxed">
+                                ${cookie.description}
+                            </p>
+
+                            <!-- Precios por presentación de caja -->
+                            <div class="mt-4 grid grid-cols-2 gap-2.5">
+                                <div class="bg-white rounded-2xl p-3 border border-stone-200/80">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">Caja a Granel</p>
+                                    <p class="font-serif text-lg font-bold text-ingu-greenDark">$${cookie.granelPrice} <span class="text-[10px] font-sans">MXN</span></p>
+                                    <p class="text-[10px] text-stone-500">250 galletas</p>
+                                </div>
+                                <div class="bg-white rounded-2xl p-3 border border-stone-200/80">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">Caja Embolsada</p>
+                                    <p class="font-serif text-lg font-bold text-ingu-accent">$${cookie.embolsadaPrice} <span class="text-[10px] font-sans">MXN</span></p>
+                                    <p class="text-[10px] text-stone-500">83 paq. c/3 pzas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-1 space-y-2">
+                        <a href="${buildWhatsAppUrl(msgGranel)}" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl bg-ingu-green hover:bg-ingu-greenDark text-white font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Pedir Caja Granel ($${cookie.granelPrice})</span>
+                        </a>
+                        <a href="${buildWhatsAppUrl(msgEmbolsada)}" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Pedir Caja Embolsada ($${cookie.embolsadaPrice})</span>
+                        </a>
+                    </div>
+                </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function openDetailModal(id) {
+            const cookie = COOKIES.find(item => item.id === id);
+            if (!cookie) return;
+
+            const modal = document.getElementById("cookie-detail-modal");
+            const body = document.getElementById("cookie-detail-body");
+            const msgCustom = `Hola INGU, quiero hacer un pedido de ${cookie.name} y cotizar el envío a mi zona.`;
+
+            body.innerHTML = `
+                <div class="bg-white p-6 flex items-center justify-center">
+                    <img src="${cookie.image}" alt="${cookie.name}" class="w-full max-h-80 object-contain">
+                </div>
+                <div class="p-6 sm:p-8 bg-ingu-cream flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-ingu-green/10 text-ingu-greenDark text-xs font-extrabold">
+                            ${cookie.badge}
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-ingu-greenDark leading-tight">${cookie.name}</h3>
+                        <p class="text-xs sm:text-sm text-ingu-text/80 leading-relaxed">${cookie.description}</p>
+                        <div class="p-3.5 rounded-2xl bg-white border border-stone-200 text-xs text-ingu-text/85 leading-relaxed">
+                            ${cookie.specs}
+                        </div>
+                    </div>
+
+                    <a href="${buildWhatsAppUrl(msgCustom)}" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3.5 px-5 rounded-2xl bg-ingu-accent hover:bg-ingu-accentHover text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Agendar Pedido por WhatsApp</span>
+                    </a>
+                </div>
+            `;
+
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById("cookie-detail-modal").classList.add("hidden");
+            document.body.style.overflow = "auto";
+        }
+
+        document.getElementById("close-detail-btn").addEventListener("click", closeDetailModal);
+        document.getElementById("cookie-detail-modal").addEventListener("click", e => {
+            if (e.target.id === "cookie-detail-modal") closeDetailModal();
+        });
+
+        // Filtros de catálogo
+        document.querySelectorAll(".cookie-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll(".cookie-filter-btn").forEach(b => {
+                    b.classList.remove("bg-ingu-green", "text-white", "shadow-xs");
+                    b.classList.add("bg-ingu-cream", "text-ingu-text", "border", "border-stone-200");
+                });
+                btn.classList.remove("bg-ingu-cream", "text-ingu-text", "border", "border-stone-200");
+                btn.classList.add("bg-ingu-green", "text-white", "shadow-xs");
+                renderCookies();
+            });
+        });
+
+        // =========================================================================
+        // TRANSICIÓN CON GALLETA GIRANDO ENTRE SECCIONES
+        // =========================================================================
+        const overlay = document.getElementById("cookie-transition-overlay");
+        const disc = document.getElementById("cookie-transition-disc");
+        const label = document.getElementById("cookie-transition-label");
+        const discImg = disc.querySelector("img");
+        const cookieSprites = [
+            "img/multigrano.jpg",
+            "img/girasol.jpg",
+            "img/ajonjoli.jpg",
+            "img/cacahuate.jpg",
+            "img/avena.jpg",
+            "img/linaza.jpg"
+        ];
+        let spriteIndex = 0;
+        let isTransitioning = false;
+
+        document.querySelectorAll(".cookie-nav-link").forEach(link => {
+            link.addEventListener("click", (e) => {
+                const targetId = link.getAttribute("href");
+                if (!targetId || !targetId.startsWith("#")) return;
+                const targetEl = document.querySelector(targetId);
+                if (!targetEl) return;
+
+                e.preventDefault();
+                if (isTransitioning) return;
+                isTransitioning = true;
+
+                // Alternar imagen de galleta en cada transición
+                discImg.src = cookieSprites[spriteIndex % cookieSprites.length];
+                spriteIndex += 1;
+                label.textContent = link.dataset.transitionTitle || "INGU Artesanal";
+
+                overlay.classList.add("active");
+                disc.classList.add("spinning");
+
+                setTimeout(() => {
+                    targetEl.scrollIntoView({ behavior: "instant" });
+                }, 340);
+
+                setTimeout(() => {
+                    overlay.classList.remove("active");
+                    disc.classList.remove("spinning");
+                    isTransitioning = false;
+                }, 680);
+            });
+        });
+
+        // Año dinámico en footer
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+
+        // Animaciones suaves al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        renderCookies();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
